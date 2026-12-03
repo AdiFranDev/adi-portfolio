@@ -83,7 +83,8 @@ export const hero = {
       ["empathy", "impact"],
     ],
   },
-  cvHref: "/cv.pdf",
+  // Bump ?v= whenever public/cv.pdf changes, so phones and browsers fetch the new file.
+  cvHref: "/cv.pdf?v=2026-12",
   sides: [
     { id: "researcher", label: "Researcher", n: "01", href: "#projects", note: "graphs that route people out of floods" },
     { id: "creative", label: "Creative Developer", n: "05", href: "#projects", note: "I build what I design" },
