@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { createHash } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import { FileText } from "lucide-react"
@@ -45,6 +46,18 @@ const personJsonLd = {
 
 const publicFile = (file: string) => fs.existsSync(path.join(process.cwd(), "public", file))
 
+// D-021: adds a fingerprint of the file's contents to its address (e.g. /cv.pdf?v=3f9a1c2b).
+// A new CV gets a new address, so no phone, browser or app can keep showing an old copy;
+// an unchanged CV keeps its address. If the file is missing, the plain address is used.
+const versioned = (file: string) => {
+  try {
+    const data = fs.readFileSync(path.join(process.cwd(), "public", file))
+    return `${file}?v=${createHash("sha256").update(data).digest("hex").slice(0, 8)}`
+  } catch {
+    return file
+  }
+}
+
 export default function Page() {
   const h = hero.photos
   return (
@@ -88,7 +101,7 @@ export default function Page() {
                 slot={{
                   after: "awards",
                   node: (
-                    <a href={hero.cvHref} className={buttonStyles({ variant: "primary" })}>
+                    <a href={versioned(hero.cvHref)} className={buttonStyles({ variant: "primary" })}>
                       <FileText aria-hidden="true" />
                       View CV
                     </a>

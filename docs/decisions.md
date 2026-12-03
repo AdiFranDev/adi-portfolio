@@ -97,3 +97,12 @@ Status: accepted, 2026-11-24.
 - Heading: "Certificates and badges". One card per item: badge, issuer, title, a plain note, issued date, hours, and a button to verify with the issuer.
 - Wording: courses are named exactly as the issuer names them, and a course that is one part of a longer track says so. "CCNA: Introduction to Networks" is a Cisco Networking Academy course (course 1 of 3), not the CCNA certification (Cisco exam 200-301), and the card says "Course 1 of 3 in the CCNA series".
 - Data lives in content/certificates.ts; adding a certificate is one new entry plus its badge image in public/images/certificates/.
+
+## D-021 CV address changes with the file
+
+Status: accepted, 2026-12-04.
+
+- Problem: the CV always lived at /cv.pdf. Phones, PDF viewers and in-app browsers kept old copies under that address and showed an outdated CV after it was replaced.
+- Decision: the View CV link carries a fingerprint of the file's contents, added when the page renders (`versioned()` in src/app/page.tsx): /cv.pdf?v=<first 8 hex of its SHA-256>. A new CV gets a new address; an unchanged CV keeps its address and stays cacheable.
+- `hero.cvHref` in content/site.ts stays a plain path with no `?v=`. Replacing public/cv.pdf is the only step needed to publish a new CV.
+- Rejected: a hand-bumped `?v=` (easy to forget) and relying on a no-store header alone (does not reach copies already downloaded to a phone, and in-app browsers do not always obey it).
